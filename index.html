@@ -799,40 +799,12 @@ tr.beda{background:#FFE8E8}
 .lencana-lingkar.dapat{background:var(--kuning);opacity:1}
 .kunci-info{display:none;background:#FFE8E8;border:2px solid #35295E;border-radius:12px;padding:5px 10px;font-size:.78rem;font-weight:700}
 
-@media print {
-  @page {
-    margin: 10mm;
-  }
-  html, body, #app, #stage {
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: visible !important;
-    background: #fff !important;
-  }
-  #hdr, #statusbar, #stage, .modal:not(#m-sertifikat), .no-print {
-    display: none !important;
-  }
-  #m-sertifikat {
-    display: flex !important;
-    position: static !important;
-    inset: auto !important;
-    width: 100% !important;
-    height: auto !important;
-    padding: 0 !important;
-    background: #fff !important;
-    backdrop-filter: none !important;
-    align-items: flex-start !important;
-    justify-content: center !important;
-  }
-  .sert {
-    box-shadow: none !important;
-    max-width: 100% !important;
-    max-height: none !important;
-    padding: 12px 18px !important;
-    gap: 6px !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
+@media print{
+  @page{margin:10mm}
+  html,body,#app,#stage{height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important}
+  #hdr,#statusbar,#stage,.modal:not(#m-sertifikat),.no-print{display:none!important}
+  #m-sertifikat{display:flex!important;position:static!important;inset:auto!important;width:100%!important;height:auto!important;padding:0!important;background:#fff!important;backdrop-filter:none!important;align-items:flex-start!important;justify-content:center!important}
+  .sert{box-shadow:none!important;max-width:100%!important;max-height:none!important;padding:12px 18px!important;gap:6px!important;break-inside:avoid!important;page-break-inside:avoid!important}
 }
 @media(prefers-reduced-motion:reduce){
   .belt-lantai,.nuki-slot,.shake-anim{animation:none!important}
@@ -1404,10 +1376,14 @@ tr.beda{background:#FFE8E8}
 <!-- MODAL VALIDASI -->
 <div class="modal" id="m-validasi"><div class="panel" style="max-width:880px">
   <div class="panel-head">
-    <div><h2 style="font-size:1.2rem">Validasi Fisika: 30 Nuklida</h2><div style="font-size:.78rem" id="val-sub"></div></div>
+    <div><h2 id="val-judul" style="font-size:1.2rem">Validasi Fisika: 30 Nuklida Acuan</h2><div style="font-size:.78rem" id="val-sub"></div></div>
     <button class="tutup" type="button" data-tutup="m-validasi">&times;</button>
   </div>
   <div class="panel-body">
+    <div class="baris-btn" style="justify-content:flex-start">
+      <button class="btn b-kuning kecil" type="button" id="val-tab-acuan">30 Nuklida Acuan</button>
+      <button class="btn b-lav kecil" type="button" id="val-tab-uji">15 Nuklida Uji Baru</button>
+    </div>
     <div class="ringkas" id="val-angka"></div>
     <div class="catatan">
       <b>Cara membaca.</b>
@@ -1498,6 +1474,21 @@ const NUKLIDA=[
   nk('U-235',92,235,'0,70 miliar tahun','alfa',{Qalfa:4.68,validasi:true,catatan:'Bahan bakar fisi; induk deret aktinium.'}),
   nk('U-238',92,238,'4,47 miliar tahun','alfa',{Qalfa:4.27,validasi:true,catatan:'Induk deret uranium.'}),
   nk('Pu-239',94,239,'24.110 tahun','alfa',{Qalfa:5.24,validasi:true,catatan:'Aktinida buatan.'}),
+  nk('Ca-40',20,40,'Stabil','stabil',{Qneg:true,ujiBaru:true,catatan:'Nuklida uji baru: doubly magic Z=N=20, sangat stabil.'}),
+  nk('Zr-90',40,90,'Stabil','stabil',{Qneg:true,ujiBaru:true,catatan:'Nuklida uji baru: kulit neutron tertutup N=50.'}),
+  nk('Hg-202',80,202,'Stabil','stabil',{Qneg:true,ujiBaru:true,catatan:'Nuklida uji baru: isotop raksa stabil paling melimpah.'}),
+  nk('S-35',16,35,'87,37 hari','beta-',{Qb:0.167,ujiBaru:true,catatan:'Nuklida uji baru: pemancar beta minus energi rendah.'}),
+  nk('Ca-45',20,45,'162,61 hari','beta-',{Qb:0.257,ujiBaru:true,catatan:'Nuklida uji baru: perunut kalsium dalam biologi.'}),
+  nk('Y-90',39,90,'64,00 jam','beta-',{Qb:2.280,ujiBaru:true,catatan:'Nuklida uji baru: anak Sr-90 untuk radioembolisasi.'}),
+  nk('Ac-228',89,228,'6,15 jam','beta-',{Qb:2.127,Qalfa:4.42,ujiBaru:true,catatan:'Nuklida uji baru: meluruh β− 100% meski A > 200.'}),
+  nk('Al-26',13,26,'7,17 x 10^5 tahun','beta+/EC',{Qec:4.004,ujiBaru:true,catatan:'Nuklida uji baru: radionuklida kosmogenik pemancar β+/EC.'}),
+  nk('Cr-51',24,51,'27,70 hari','beta+/EC',{Qec:0.753,ujiBaru:true,catatan:'Nuklida uji baru: EC murni karena QEC < 1,022 MeV.'}),
+  nk('Zn-65',30,65,'243,93 hari','beta+/EC',{Qec:1.352,ujiBaru:true,catatan:'Nuklida uji baru: peluruhan EC/β+ ke Cu-65.'}),
+  nk('Rb-83',37,83,'86,2 hari','beta+/EC',{Qec:0.910,ujiBaru:true,catatan:'Nuklida uji baru: EC murni ke Kr-83.'}),
+  nk('Po-208',84,208,'2,90 tahun','alfa',{Qalfa:5.215,ujiBaru:true,catatan:'Nuklida uji baru: pemancar alfa ke Pb-204.'}),
+  nk('Ra-224',88,224,'3,63 hari','alfa',{Qalfa:5.789,ujiBaru:true,catatan:'Nuklida uji baru: anggota deret thorium (4n).'}),
+  nk('Np-237',93,237,'2,14 x 10^6 tahun','alfa',{Qalfa:4.959,ujiBaru:true,catatan:'Nuklida uji baru: induk deret neptunium (4n+1).'}),
+  nk('In-113m',49,113,'99,48 menit','gamma',{isomer:true,ujiBaru:true,catatan:'Nuklida uji baru: isomer tereksitasi pemancar gamma.'}),
   nk('Th-234',90,234,'24,10 hari','beta-',{catatan:'Anak pertama U-238.'}),
   nk('Pa-234',91,234,'6,70 jam','beta-',{catatan:'Meluruh beta minus ke U-234.'}),
   nk('U-234',92,234,'245.500 tahun','alfa',{Qalfa:4.86,catatan:'Meluruh alfa ke Th-230.'}),
@@ -2666,39 +2657,47 @@ function bukaMateri(i){
   tampilkanHalaman('materi');
 }
 
-/* ================= VALIDASI FISIKA ================= */
+//* ================= VALIDASI FISIKA ================= */
 function pilHtml(mode){
   var w={'alfa':'#FFD43B','beta-':'#4C9AFF','beta+/EC':'#FF9E2C','stabil':'#6EE787','gamma':'#4CD97B','bercabang':'#A78BFA'};
   var tc=(mode==='beta-')?'#FFFCF2':'#2B2344';
   return'<span class="pil" style="background:'+(w[mode]||'#EEE')+';color:'+tc+'">'+mode+'</span>';
 }
-var validasiSelesai=false,validasiRows=[],validasiHalaman=0;
+var validasiMode='acuan',validasiRows=[],validasiHalaman=0;
 function tampilkanHalamanValidasi(){
-  var awal=validasiHalaman*5,tb=$('val-body');
+  var awal=validasiHalaman*5,tb=$('val-body'),totalHal=Math.max(1,Math.ceil(validasiRows.length/5));
   tb.innerHTML=validasiRows.slice(awal,awal+5).join('');
-  $('val-page').textContent='Halaman '+(validasiHalaman+1)+'/'+(validasiRows.length/5);
+  $('val-page').textContent='Halaman '+(validasiHalaman+1)+'/'+totalHal;
   $('val-prev').disabled=validasiHalaman===0;
   $('val-next').disabled=awal+5>=validasiRows.length;
 }
-function jalankanValidasi(){
-  if(validasiSelesai){tampilkanHalamanValidasi();return;}
-  var set=NUKLIDA.filter(function(n){return n.validasi;});
-  var okNZ=0,okQ=0,bedaNZ=[];
+function jalankanValidasi(mode){
+  if(mode)validasiMode=mode;
+  var isUji=validasiMode==='uji';
+  var set=NUKLIDA.filter(function(n){return isUji?n.ujiBaru:n.validasi;});
+  var okNZ=0,okQ=0,bedaNZ=[],bedaQ=[];
+  validasiRows=[];validasiHalaman=0;
   set.forEach(function(n){
     var a=prediksiNZ(n),b=prediksiQ(n),cA=cocokKunci(n,a),cB=cocokKunci(n,b);
     if(cA)okNZ++;else bedaNZ.push(n.sim);
-    if(cB)okQ++;
-    validasiRows.push('<tr'+((!cA||!cB)?' class="beda"':'')+'><td><b>'+n.sim+'</b></td><td>'+n.Z+'</td><td>'+n.A+'</td><td>'+pilHtml(n.mode)+(n.alt?' '+pilHtml(n.alt):'')+'</td><td>'+pilHtml(a.mode)+' '+(cA?'✓':'<b class="salah">beda</b>')+'</td><td>'+pilHtml(b.mode)+' '+(cB?'✓':'<b class="salah">beda</b>')+'</td><td style="font-size:.72rem">'+a.alasan+'</td></tr>');
+    if(cB)okQ++;else bedaQ.push(n.sim);
+    var ket=isUji?b.alasan:a.alasan;
+    validasiRows.push('<tr'+((!cA||!cB)?' class="beda"':'')+'><td><b>'+n.sim+'</b></td><td>'+n.Z+'</td><td>'+n.A+'</td><td>'+pilHtml(n.mode)+(n.alt?' '+pilHtml(n.alt):'')+'</td><td>'+pilHtml(a.mode)+' '+(cA?'✓':'<b class="salah">beda</b>')+'</td><td>'+pilHtml(b.mode)+' '+(cB?'✓':'<b class="salah">beda</b>')+'</td><td style="font-size:.72rem">'+ket+'</td></tr>');
   });
-  validasiSelesai=true;
   var t=set.length;
-  $('val-sub').textContent='Perbandingan prediksi aplikasi dengan kunci NuDat untuk '+t+' nuklida.';
-  $('val-angka').innerHTML='<div class="angka">Aturan N/Z saja: '+(okNZ/t*100).toFixed(1)+'% ('+okNZ+'/'+t+')</div><div class="angka">Aturan N/Z + Q: '+(okQ/t*100).toFixed(1)+'% ('+okQ+'/'+t+')</div><div class="angka" style="font-size:.78rem">Beda pada aturan N/Z: '+(bedaNZ.join(', ')||'tidak ada')+'</div>';
+  $('val-judul').textContent=isUji?'Validasi Fisika: 15 Nuklida Uji Baru':'Validasi Fisika: 30 Nuklida Acuan';
+  $('val-sub').textContent=isUji
+    ?'Uji generalisasi pada '+t+' nuklida baru di luar himpunan acuan awal (rujukan NuDat 3 & AME2020).'
+    :'Perbandingan prediksi aplikasi dengan kunci NuDat untuk '+t+' nuklida acuan.';
+  $('val-angka').innerHTML='<div class="angka">Aturan N/Z saja: '+(okNZ/t*100).toFixed(1)+'% ('+okNZ+'/'+t+')</div><div class="angka">Aturan N/Z + Q: '+(okQ/t*100).toFixed(1)+'% ('+okQ+'/'+t+')</div><div class="angka" style="font-size:.78rem">Beda N/Z+Q: '+(bedaQ.join(', ')||'tidak ada')+'</div>';
+  if($('val-tab-acuan'))$('val-tab-acuan').style.outline=isUji?'none':'3px solid #35295E';
+  if($('val-tab-uji'))$('val-tab-uji').style.outline=isUji?'3px solid #35295E':'none';
   tampilkanHalamanValidasi();
 }
+if($('val-tab-acuan'))$('val-tab-acuan').addEventListener('click',function(){sPop();jalankanValidasi('acuan');});
+if($('val-tab-uji'))$('val-tab-uji').addEventListener('click',function(){sPop();jalankanValidasi('uji');});
 $('val-prev').addEventListener('click',function(){validasiHalaman=Math.max(0,validasiHalaman-1);tampilkanHalamanValidasi();});
 $('val-next').addEventListener('click',function(){validasiHalaman=Math.min(Math.ceil(validasiRows.length/5)-1,validasiHalaman+1);tampilkanHalamanValidasi();});
-
 /* ================= EVALUASI ================= */
 var QUIZ=[
  ['Nomor neutron (N) diperoleh dari…',['A − Z','A + Z','Z − A'],0],
